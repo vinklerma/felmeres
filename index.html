@@ -3,45 +3,141 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Felmérés – Támogatás</title>
+<title>Felmérés és tervezés – terepi felmérő app DXF- és DWG-tervekhez</title>
+<meta name="description" content="Ingyenes magyar app iPhone-ra és iPadre: nyisd meg a DXF-, DWG- vagy PDF-tervet a helyszínen, jelölj, fotózz, és add vissza a jelölt DXF-et a tervezőnek. EOV-koordinátákkal.">
+<link rel="canonical" href="https://vinklerma.github.io/felmeres/">
+<link rel="icon" href="kepek/ikon.png">
+<meta name="apple-itunes-app" content="app-id=6807973509">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Felmérés és tervezés – terepi felmérő app">
+<meta property="og:description" content="Nyisd meg a tervet a helyszínen, jelölj, fotózz, és add vissza jelölt DXF-ben.">
+<meta property="og:url" content="https://vinklerma.github.io/felmeres/">
+<meta property="og:image" content="https://vinklerma.github.io/felmeres/kepek/megosztas.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Felmérés és tervezés","operatingSystem":"iOS 17, iPadOS 17","applicationCategory":"BusinessApplication","inLanguage":"hu","url":"https://apps.apple.com/hu/app/id6807973509","author":{"@type":"Person","name":"Vinkler Martin"},"offers":{"@type":"Offer","price":"0","priceCurrency":"HUF"}}
+</script>
 <style>
-:root { --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --line: #e5e5ea; }
-@media (prefers-color-scheme: dark) { :root { --bg: #000000; --fg: #f5f5f7; --muted: #a1a1a6; --line: #2c2c2e; } }
-body { margin: 0; background: var(--bg); color: var(--fg);
-       font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 680px; margin: 0 auto; padding: 40px 16px 64px; }
-h1 { font-size: 30px; margin: 0 0 4px; }
-.sub { color: var(--muted); margin: 0 0 28px; }
-h2 { font-size: 19px; margin: 28px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); }
-p, ul { margin: 0 0 10px; }
-ul { padding-left: 22px; }
-li { margin-bottom: 6px; }
-a { color: #0a66d6; }
+:root { --bg:#f6f8fa; --card:#ffffff; --fg:#0b2238; --muted:#51677b; --line:#d7e0e8; --link:#0b5fb8; --navy:#072a48; --teal:#11dbd4; --orange:#ff7a3c; }
+@media (prefers-color-scheme: dark) { :root { --bg:#051a2d; --card:#0b2a45; --fg:#eaf2f8; --muted:#a3b8c9; --line:#1b4161; --link:#7cc4ff; } }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+.in { max-width:1040px; margin:0 auto; padding:0 20px; }
+a { color:var(--link); }
+a:focus-visible, summary:focus-visible { outline:3px solid var(--orange); outline-offset:3px; border-radius:6px; }
+.hero { background-color:var(--navy); color:#fff; overflow:hidden;
+  background-image:linear-gradient(#124063 1px,transparent 1px),linear-gradient(90deg,#124063 1px,transparent 1px); background-size:44px 44px; }
+.top { display:flex; align-items:center; gap:12px; padding-top:18px; padding-bottom:18px; }
+.top img { width:40px; height:40px; border-radius:10px; }
+.top strong { font-size:17px; margin-right:auto; }
+.top a { color:#fff; text-decoration:none; padding:10px 4px; }
+.top a:hover { text-decoration:underline; }
+.lead { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:48px; align-items:end; padding-top:36px; }
+.copy { padding-bottom:72px; align-self:center; }
+h1 { font-size:clamp(32px,5.2vw,52px); line-height:1.1; letter-spacing:-.02em; margin:0 0 18px; text-wrap:balance; }
+.copy p { font-size:19px; color:#cfe0ee; margin:0 0 28px; max-width:34em; }
+.btn { display:inline-block; background:var(--orange); color:#1d0b02; font-weight:700; text-decoration:none; padding:15px 26px; border-radius:14px; }
+.btn:hover { background:#ff9160; }
+.note { display:block; margin-top:12px; font-size:15px; color:#a9c3d8; }
+.phone { display:block; width:min(320px,82%); height:430px; object-fit:cover; object-position:50% 62%; margin:0 auto; border:8px solid #dfe9f1; border-bottom:0; border-radius:28px 28px 0 0; background:#fff; }
+section { padding:64px 0 0; }
+h2 { font-size:clamp(25px,3.4vw,34px); line-height:1.2; letter-spacing:-.01em; margin:0 0 22px; text-wrap:balance; }
+ol.steps { list-style:none; counter-reset:s; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
+ol.steps li { counter-increment:s; border-top:4px solid var(--teal); padding-top:16px; }
+ol.steps li::before { content:counter(s) "."; font-weight:700; color:var(--muted); }
+ol.steps h3 { font-size:20px; margin:2px 0 6px; }
+ol.steps p, .split p { margin:0; color:var(--muted); }
+.split { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center; }
+.shots { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.shots img, .pad { width:100%; height:auto; display:block; border:1px solid var(--line); border-radius:24px; }
+.split ul { margin:16px 0 0; padding-left:20px; }
+.split li { margin-bottom:8px; }
+details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:0 18px; margin-bottom:10px; }
+summary { cursor:pointer; font-weight:600; padding:15px 0; }
+details p { margin:0 0 16px; color:var(--muted); }
+.help { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:48px; align-items:start; }
+.contact p { margin:0 0 12px; }
+.contact h3 { font-size:20px; margin:0 0 8px; }
+footer { margin-top:72px; border-top:1px solid var(--line); padding:28px 0 48px; font-size:15px; color:var(--muted); }
+footer p { margin:0 0 10px; max-width:70ch; }
+@media (max-width:760px) {
+  .lead,.split,.help,ol.steps { grid-template-columns:minmax(0,1fr); }
+  .lead { gap:8px; padding-top:20px; } .copy { padding-bottom:32px; } .phone { height:340px; }
+  .split,.help { gap:28px; } ol.steps { gap:24px; } section { padding-top:48px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
 <body>
-<main>
-<h1>Felmérés – Támogatás</h1>
-<p class="sub">Terepi felmérés iPhone-on és iPaden: tervek, jelölések, fotók, export.</p>
-
-<h2>Kapcsolat</h2>
-<p>Kérdés, hibajelzés vagy ötlet: <a href="mailto:info@martinas.hu">info@martinas.hu</a>. Hibánál írd meg a készülék típusát, az iOS-verziót és röviden, mit csináltál előtte; ha lehet, csatolj képernyőképet.</p>
-
-<h2>Gyakori kérdések</h2>
+<header class="hero">
+<div class="in top"><img src="kepek/ikon.png" alt="" width="40" height="40"><strong>Felmérés</strong><a href="#tamogatas">Támogatás</a></div>
+<div class="in lead">
+<div class="copy">
+<h1>Jelöld a terven a helyszínen, és add vissza DXF-ben</h1>
+<p>Terepi felmérő app távközlési, közmű- és építési munkákhoz. Megnyitja a DXF-, DWG- és PDF-terveket iPhone-on és iPaden, EOV-koordinátákkal.</p>
+<a class="btn" href="https://apps.apple.com/hu/app/id6807973509">Letöltés az App Store-ból</a>
+<span class="note">Ingyenes, reklám és regisztráció nélkül. iOS 17-től, magyar nyelven.</span>
+</div>
+<img class="phone" src="kepek/terv.jpg" width="640" height="1391" alt="DXF-terv az appban, rajta felmérési pontok és háztartás-jelölések">
+</div>
+</header>
+<main class="in">
+<section>
+<h2>Így megy egy felmérés</h2>
+<ol class="steps">
+<li><h3>Nyisd meg a tervet</h3><p>A Fájlok appból, felhőből vagy e-mailből. Terv nélkül is dolgozhatsz, egyenesen a térképre rajzolva.</p></li>
+<li><h3>Jelölj és fotózz</h3><p>Minden pont azonosítót, adatlapot és fotókat kap. A képek neve a pont azonosítója, bennük a GPS-hellyel.</p></li>
+<li><h3>Küldd vissza a tervezőnek</h3><p>A jelölések az eredeti DXF-be kerülnek, külön rétegekre. PDF, CSV és térinformatikai export is készül.</p></li>
+</ol>
+</section>
+<section class="split">
+<div>
+<h2>Rajzolj rá, vagy mellé</h2>
+<p>Ujjal vagy iPaden Apple Pencillel, a terven és a terv mellett is. A nyomvonal hosszát az app méterben kiírja.</p>
 <ul>
-<li><b>Milyen tervet nyithatok meg?</b> PDF-et, képet (JPG, PNG, HEIC), DXF-et és DWG-t – a Fájlok appból, felhőtárhelyről vagy más appból „Megnyitás ezzel: Felmérés”. Terv nélkül is dolgozhatsz: Projektek → + → Új projekt → „Rajzolás térképre”.</li>
-<li><b>Hol vannak a fotók?</b> A projekt mappájában (Fájlok app → A saját iPhone-on vagy iPaden → Felmérés → Felmérések), a pont azonosítójával elnevezve, GPS-adattal. Beállítástól függően a Fotók appba is kerül másolat.</li>
-<li><b>Hogyan kapom meg az eredményt?</b> A Megosztás menüben: jelölt PDF, jelölt DXF (a jelölések az eredeti rajzba, külön rétegekre kerülnek), CSV, térinformatikai export (KMZ, GeoJSON, GeoPackage), napi zárás egyetlen ZIP-ben.</li>
-<li><b>Véletlenül töröltem egy projektet.</b> Projektek → Lomtár: a törölt projektek 30 napig visszaállíthatók. Törölt pontot a Visszavonás gomb hoz vissza a fotóival együtt.</li>
-<li><b>Hogyan mentsem el a teljes projektet?</b> Megosztás → „Projektmentés (.felmeres)”, és mentsd felhőtárhelyre. Visszaállítás: nyisd meg a .felmeres fájlt az appal.</li>
-<li><b>A vonaltípusok jelei hiányoznak a DXF-ből.</b> A rajz SHX-alakzatfájljait az appban töltheted be: Projektek → Vonaljelek.</li>
+<li>Épület-alaprajz falakkal, ajtókkal, ablakokkal és méretekkel</li>
+<li>Szkennelés LiDAR-os iPhone-on és iPaden</li>
+<li>Több lapos PDF-tervek egymás mellé rendezve</li>
 </ul>
-
-<h2>Adatvédelem</h2>
-<p>Az app nem gyűjt és nem küld adatot. Részletek: <a href="adatvedelem.html">adatvédelmi szabályzat</a>.</p>
-<h2>Fontos tudnivalók</h2>
-<p>A GPS-hely, a mért távolság és az átalakított rajz tájékoztató jellegű. Az app nem helyettesíti a közműegyeztetést, a geodéziai bemérést és a tervezői ellenőrzést; ásás, fúrás és építés előtt ezeket mindig végezd el.</p>
-<p>Az Autodesk, az AutoCAD és a DWG az Autodesk, Inc. védjegyei. Az app független fejlesztés, nem az Autodesk terméke.</p>
+</div>
+<img class="pad" src="kepek/ipad-rajz.jpg" width="1100" height="1467" loading="lazy" alt="Kézi rajz a terven és a terv mellett iPaden, a tollpalettával">
+</section>
+<section class="split">
+<div class="shots"><img src="kepek/pont.jpg" width="640" height="1391" loading="lazy" alt="Egy pont adatlapja: oszloptípus, magasság, tulajdonos, állapot és fotó"><img src="kepek/projektek.jpg" width="640" height="1391" loading="lazy" alt="A felmérési projektek listája"></div>
+<div>
+<h2>Minden adat nálad marad</h2>
+<p>Nincs fiók, és a felmérés nem kerül szerverre. A tervek, fotók és jegyzetek a készülékeden vannak, és csak akkor mennek el, ha te küldöd el őket.</p>
+<ul>
+<li>Címjegyzet a tulajdonosok elérhetőségével és hozzájárulásával</li>
+<li>Visszavonás, és 30 napos Lomtár a törölt projektekhez</li>
+<li>Teljes projektmentés egyetlen fájlba</li>
+</ul>
+</div>
+</section>
+<section id="tamogatas">
+<h2>Támogatás</h2>
+<div class="help">
+<div>
+<details><summary>Milyen tervet nyithatok meg?</summary><p>PDF-et, képet (JPG, PNG, HEIC), DXF-et és DWG-t – a Fájlok appból, felhőtárhelyről vagy más appból „Megnyitás ezzel: Felmérés”. Terv nélkül is dolgozhatsz: Projektek → + → Új projekt → „Rajzolás térképre”.</p></details>
+<details><summary>Hol vannak a fotók?</summary><p>A projekt mappájában (Fájlok app → A saját iPhone-on vagy iPaden → Felmérés → Felmérések), a pont azonosítójával elnevezve, GPS-adattal. Beállítástól függően a Fotók appba is kerül másolat.</p></details>
+<details><summary>Hogyan kapom meg az eredményt?</summary><p>A Megosztás menüben: jelölt PDF, jelölt DXF (a jelölések az eredeti rajzba, külön rétegekre kerülnek), CSV, térinformatikai export (KMZ, GeoJSON, GeoPackage), napi zárás egyetlen ZIP-ben.</p></details>
+<details><summary>Véletlenül töröltem egy projektet.</summary><p>Projektek → Lomtár: a törölt projektek 30 napig visszaállíthatók. Törölt pontot a Visszavonás gomb hoz vissza a fotóival együtt.</p></details>
+<details><summary>Hogyan mentsem el a teljes projektet?</summary><p>Megosztás → „Projektmentés (.felmeres)”, és mentsd felhőtárhelyre. Visszaállítás: nyisd meg a .felmeres fájlt az appal.</p></details>
+<details><summary>A vonaltípusok jelei hiányoznak a DXF-ből.</summary><p>A rajz SHX-alakzatfájljait az appban töltheted be: Projektek → Vonaljelek.</p></details>
+</div>
+<div class="contact">
+<h3>Kérdésed van, vagy hibát találtál?</h3>
+<p>Írj ide: <a href="mailto:info@martinas.hu">info@martinas.hu</a></p>
+<p>Hibánál írd meg a készülék típusát, az iOS-verziót és azt, mit csináltál előtte. Ha lehet, csatolj képernyőképet.</p>
+</div>
+</div>
+</section>
 </main>
+<footer><div class="in">
+<p><a href="adatvedelem.html">Adatvédelmi szabályzat</a> · Készítette: Vinkler Martin</p>
+<p>A GPS-hely, a mért távolság és az átalakított rajz tájékoztató jellegű. Az app nem helyettesíti a közműegyeztetést, a geodéziai bemérést és a tervezői ellenőrzést; ásás, fúrás és építés előtt ezeket mindig végezd el.</p>
+<p>Az Autodesk, az AutoCAD és a DWG az Autodesk, Inc. védjegyei. Az app független fejlesztés, nem az Autodesk terméke. Az Apple, az iPhone, az iPad, az Apple Pencil és az App Store az Apple Inc. védjegyei.</p>
+</div></footer>
 </body>
 </html>
