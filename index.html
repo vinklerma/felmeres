@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hu_HU">
 <meta property="og:title" content="Felmérés és tervezés – terepi felmérő app">
-<meta property="og:description" content="Nyisd meg a tervet a helyszínen, jelölj, fotózz, és add vissza jelölt DXF-ben.">
+<meta property="og:description" content="Nyisd meg a tervet a helyszínen, jelölj, fotózz, és add vissza a tervezőnek.">
 <meta property="og:url" content="https://vinklerma.github.io/felmeres/">
 <meta property="og:image" content="https://vinklerma.github.io/felmeres/kepek/megosztas.jpg">
 <script type="application/ld+json">
@@ -64,6 +64,7 @@ footer p { margin:0 0 10px; max-width:70ch; }
 @media (max-width:760px) {
   .lead,.split,.help,ol.steps { grid-template-columns:minmax(0,1fr); }
   .lead { gap:8px; padding-top:20px; } .copy { padding-bottom:32px; } .phone { height:340px; }
+  .split > .pad:first-child { order:2; }
   .split,.help { gap:28px; } ol.steps { gap:24px; } section { padding-top:48px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
@@ -74,12 +75,12 @@ footer p { margin:0 0 10px; max-width:70ch; }
 <div class="in top"><img src="kepek/ikon.png" alt="" width="40" height="40"><strong>Felmérés</strong><a href="#tamogatas">Támogatás</a></div>
 <div class="in lead">
 <div class="copy">
-<h1>Jelöld a terven a helyszínen, és add vissza DXF-ben</h1>
+<h1>Jelöld a terven a helyszínen, és add vissza a tervezőnek</h1>
 <p>Terepi felmérő app távközlési, közmű- és építési munkákhoz. Megnyitja a DXF-, DWG- és PDF-terveket iPhone-on és iPaden, EOV-koordinátákkal.</p>
 <a class="btn" href="https://apps.apple.com/hu/app/id6807973509">Letöltés az App Store-ból</a>
 <span class="note">Ingyenes, reklám és regisztráció nélkül. iOS 17-től, magyar nyelven.</span>
 </div>
-<img class="phone" src="kepek/terv.jpg" width="640" height="1391" alt="DXF-terv az appban, rajta felmérési pontok és háztartás-jelölések">
+<img class="phone" src="kepek/terv.jpg" width="640" height="1391" alt="Terv az appban: pirossal bekarikázott oszlop, „oszlopcsere” felirat, felmérési pontok">
 </div>
 </header>
 <main class="in">
@@ -96,15 +97,26 @@ footer p { margin:0 0 10px; max-width:70ch; }
 <h2>Rajzolj rá, vagy mellé</h2>
 <p>Ujjal vagy iPaden Apple Pencillel, a terven és a terv mellett is. A nyomvonal hosszát az app méterben kiírja.</p>
 <ul>
-<li>Épület-alaprajz falakkal, ajtókkal, ablakokkal és méretekkel</li>
-<li>Szkennelés LiDAR-os iPhone-on és iPaden</li>
+<li>Színes tollak, filc, radír és vonalzó</li>
+<li>Szöveg és nyomvonal bárhová a rajzon</li>
 <li>Több lapos PDF-tervek egymás mellé rendezve</li>
 </ul>
 </div>
-<img class="pad" src="kepek/ipad-rajz.jpg" width="1100" height="1467" loading="lazy" alt="Kézi rajz a terven és a terv mellett iPaden, a tollpalettával">
+<img class="pad" src="kepek/ipad-rajz.jpg" width="1100" height="1467" loading="lazy" alt="Tollal jelölt terv iPaden, alul a tollpalettával">
 </section>
 <section class="split">
-<div class="shots"><img src="kepek/pont.jpg" width="640" height="1391" loading="lazy" alt="Egy pont adatlapja: oszloptípus, magasság, tulajdonos, állapot és fotó"><img src="kepek/projektek.jpg" width="640" height="1391" loading="lazy" alt="A felmérési projektek listája"></div>
+<img class="pad" src="kepek/ipad-alaprajz.jpg" width="1100" height="1467" loading="lazy" alt="Lakás alaprajza méretekkel: nappali, konyha, háló, előtér, kábelnyomvonal">
+<div>
+<h2>Alaprajz a helyszínen, méretekkel</h2>
+<p>Húzd meg a falakat ujjal, vagy írd be a mért hosszukat. Az ajtót és az ablakot a falra koppintva teszed le.</p>
+<ul>
+<li>Mentés PDF-be és DXF-be</li>
+<li>Szkennelés LiDAR-os iPhone-on és iPaden</li>
+<li>Fotók az alaprajz pontjaihoz</li>
+</ul>
+</div>
+</section>
+<section class="split">
 <div>
 <h2>Minden adat nálad marad</h2>
 <p>Nincs fiók, és a felmérés nem kerül szerverre. A tervek, fotók és jegyzetek a készülékeden vannak, és csak akkor mennek el, ha te küldöd el őket.</p>
@@ -114,6 +126,7 @@ footer p { margin:0 0 10px; max-width:70ch; }
 <li>Teljes projektmentés egyetlen fájlba</li>
 </ul>
 </div>
+<div class="shots"><img src="kepek/pont.jpg" width="640" height="1391" loading="lazy" alt="Egy pont adatlapja: oszloptípus, magasság, tulajdonos, állapot és fotó"><img src="kepek/cimjegyzet.jpg" width="640" height="1391" loading="lazy" alt="Címjegyzet: címek hozzájárulás szerint csoportosítva, hívásgombbal"></div>
 </section>
 <section id="tamogatas">
 <h2>Támogatás</h2>
